@@ -99,8 +99,8 @@ function goToScreen(index) {
 const qItems = [
   { label: "🥾 Wasserdichte Wanderschuhe", ok: true, msg: "Q: Exzellente Wahl. Modifizierte Sohlen für Rhöner Waldboden." },
   { label: "🥏 Oddjobs Stahl-Frisbee", ok: false, msg: "Q: Finger weg! Damit zerschneiden wir keinen Ultimate-Stack, und Aramis bricht sich die Zähne!" },
-  { label: "🛏️ Ersatz-Decke für Aramis", ok: true, msg: "Q: Unverzichtbar – sonst klaut 00-Pfote wieder eure Bettdecke." },
-  { label: "🐱 Kater Henrys Transportbox", ok: false, msg: "Q: Abgelehnt! Henry hat klar signalisiert, dass er keine Lust auf Aramis’ Spielanfragen hat." },
+  { label: "🛏️ Ersatz-Decke für Aramis", ok: true, msg: "Q: Unverzichtbar – sonst klaut 00-Pfote wieder eure." },
+  { label: "🐱 Kater Henrys Transportbox", ok: false, msg: "Q: Abgelehnt! Henry hat klar signalisiert, dass er keine Lust auf Autofahren hat." },
   { label: "📦 Auto-Hundebox", ok: true, msg: "Q: Sehr gut. Aramis liebt Autofahrten – und in der Box reist 00-Pfote sicher." },
   { label: "✨ Goldfingers Laser", ok: false, msg: "Q: Unhandlich und nicht hotelkonform. Bleibt im Labor!" },
   { label: "🦴 Leine, Napf & Leckerlis", ok: true, msg: "Q: Die Grundausstattung für jeden Einsatz im Hundehotel." },
@@ -263,7 +263,7 @@ createSwapPuzzle({
   nextBtnId: "btnToPuzzleHenry",
   initialOrder: [0, 3, 2, 1, 4, 8, 6, 7, 5],
   tileClass: "",
-  solvedMsg: "Identität bestätigt: Spezialagent Aramis (00-Pfote). Jetzt zu Henry!",
+  solvedMsg: "Identität bestätigt: Spezialagent Aramis (00-Pfote). Jetzt zu Henry (00-Miez)!",
 });
 document.getElementById("btnToPuzzleHenry").addEventListener("click", () => goToScreen(4));
 
@@ -273,7 +273,7 @@ createSwapPuzzle({
   nextBtnId: "btnToVault",
   initialOrder: [2, 1, 0, 3, 5, 4, 6, 8, 7],
   tileClass: "henry",
-  solvedMsg: "Henry meldet: Alles ruhig an der Couch-Front. Tresor ist freigegeben!",
+  solvedMsg: "00-Miez meldet: Alles ruhig an der Couch-Front. Tresor ist freigegeben!",
 });
 document.getElementById("btnToVault").addEventListener("click", () => goToScreen(5));
 
@@ -305,7 +305,7 @@ document.getElementById("btnToVault").addEventListener("click", () => goToScreen
         setTimeout(() => goToScreen(6), 500);
       } else {
         display.classList.add("shake");
-        feedback.textContent = "Zugriff verweigert! Tipp: Jennys Trikotnummer (24) + Michas Nummer (13).";
+        feedback.textContent = "Zugriff verweigert! Tipp: ABflug ;)";
         setTimeout(() => display.classList.remove("shake"), 350);
         input = "";
         update();

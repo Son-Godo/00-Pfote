@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dossier 00-Pfote | Streng Geheim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="badge">MI6 • AKTE 00-PFOTE</div>
+    <div class="progress-wrap" aria-label="Fortschritt">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="step-label" id="stepLabel">Einstieg</div>
+  </header>
+
+  <main class="container">
+    <!-- INTRO / RUBBELLOS -->
+    <section class="card active" id="screen-0">
+      <p class="eyebrow">NUR FÜR IHRE AUGEN</p>
+      <h1>Willkommen, Agentin Jenny</h1>
+      <p class="lead">
+        Eine versiegelte Nachricht von <strong>M</strong> liegt vor. Rubbeln Sie das goldene MI6-Siegel frei, um Ihren Auftrag zu enthüllen.
+      </p>
+
+      <div class="scratch-wrapper">
+        <div class="scratch-reveal">
+          <span class="stamp">TOP SECRET</span>
+          <h2>Operation:<br />Pfoten-Auszeit</h2>
+          <p class="reveal-sub">Arbeitstitel: <strong>Rhön-Rendezvous</strong><br />Einsatzkräfte: Jenny, M &amp; Agent 00-Pfote</p>
+        </div>
+        <canvas id="scratchCanvas" width="320" height="220"></canvas>
+      </div>
+
+      <p class="hint" id="scratchHint">Mit dem Finger oder der Maus über das Siegel wischen…</p>
+      <button class="btn primary hidden" id="btnStart">Mission annehmen →</button>
+    </section>
+
+    <!-- STATION 1: Q-AUSRÜSTUNG -->
+    <section class="card" id="screen-1">
+      <p class="eyebrow">STATION 1 / 4 • ABTEILUNG Q</p>
+      <h2>Ausrüstung packen</h2>
+      <p class="lead">
+        Q hat die Tasche gepackt – leider haben sich Sabotage-Gegenstände eingeschlichen. Tippe <strong>nur die 5 sinnvollen Dinge</strong> für euer Wochenende mit Aramis an!
+      </p>
+
+      <div class="q-status">
+        <span>Gepackt: <strong id="packedCount">0</strong> / 5</span>
+      </div>
+
+      <div class="items-grid" id="qItemsGrid"></div>
+      <div class="feedback-box" id="qFeedback"></div>
+
+      <button class="btn primary hidden" id="btnToQuiz">Weiter zur MI6-Prüfung →</button>
+    </section>
+
+    <!-- STATION 2: MI6-QUIZ -->
+    <section class="card" id="screen-2">
+      <p class="eyebrow">STATION 2 / 4 • SICHERHEITSCHECK</p>
+      <h2>MI6-Eignungsprüfung</h2>
+      <p class="lead">
+        Nur wer Agent Aramis und die Klassiker kennt, erhält die Freigabe für die Überwachungsfotos.
+      </p>
+
+      <div id="quizContainer"></div>
+      <div class="feedback-box" id="quizFeedback"></div>
+
+      <button class="btn primary hidden" id="btnToPuzzle">Weiter zu Agent Aramis →</button>
+    </section>
+
+    <!-- STATION 3A: 3x3 FOTO-PUZZLE ARAMIS -->
+    <section class="card" id="screen-3">
+      <p class="eyebrow">STATION 3 / 4 • BEWEISMITTEL</p>
+      <h2>Überwachungsfoto: Aramis</h2>
+      <p class="lead">
+        Das Foto von Spezialagent <strong>00-Pfote (Aramis)</strong> wurde zerschnitten. Tippe <strong>zwei Kacheln nacheinander</strong> an, um sie zu tauschen.
+      </p>
+
+      <div class="puzzle-frame">
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+      </div>
+
+      <div class="feedback-box" id="puzzleFeedback"></div>
+      <button class="btn primary hidden" id="btnToPuzzleHenry">Weiter zu Agent Henry →</button>
+    </section>
+
+    <!-- STATION 3B: 3x3 FOTO-PUZZLE HENRY -->
+    <section class="card" id="screen-3b">
+      <p class="eyebrow">STATION 4 / 4 • HEIMATFRONT</p>
+      <h2>Überwachungsfoto: Kater Henry</h2>
+      <p class="lead">
+        Auch <strong>Agent Henry</strong> wurde verpixelt. Setze die Aufnahme wieder zusammen, bevor er wieder jede Spielanfrage ignoriert.
+      </p>
+
+      <div class="puzzle-frame">
+        <div class="puzzle-grid" id="puzzleGridHenry"></div>
+      </div>
+
+      <div class="feedback-box" id="puzzleHenryFeedback"></div>
+      <button class="btn primary hidden" id="btnToVault">Weiter zum Goldfinger-Tresor →</button>
+    </section>
+
+    <!-- FINALE: TRESOR -->
+    <section class="card" id="screen-4">
+      <p class="eyebrow">FINALE • SICHERHEITSZONE</p>
+      <h2>Der Goldfinger-Tresor</h2>
+      <p class="lead">
+        Um den finalen Reisebefehl zu öffnen, gib den <strong>4-stelligen Agenten-Code</strong> ein.<br />
+        <span class="mini-clue">Hinweis von Moneypenny: Eure Ultimate-Frisbee-Nummern – erst deine, dann die von M.</span>
+      </p>
+
+      <div class="vault-display" id="vaultDisplay">_ _ _ _</div>
+
+      <div class="keypad" id="keypad">
+        <button class="key" data-val="1">1</button>
+        <button class="key" data-val="2">2</button>
+        <button class="key" data-val="3">3</button>
+        <button class="key" data-val="4">4</button>
+        <button class="key" data-val="5">5</button>
+        <button class="key" data-val="6">6</button>
+        <button class="key" data-val="7">7</button>
+        <button class="key" data-val="8">8</button>
+        <button class="key" data-val="9">9</button>
+        <button class="key action" data-val="clear">C</button>
+        <button class="key" data-val="0">0</button>
+        <button class="key action ok" data-val="ok">OK</button>
+      </div>
+
+      <div class="feedback-box" id="vaultFeedback"></div>
+    </section>
+
+    <!-- GUTSCHEIN / REISEBEFEHL -->
+    <section class="card voucher-card" id="screen-5">
+      <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+      <div class="voucher-border">
+        <div class="voucher-stamp">GENEHMIGT</div>
+        <p class="eyebrow">MI6 • OFFIZIELLER REISEBEFEHL</p>
+        <h2 class="voucher-title">Lizenz zum Entspannen</h2>
+        <div class="voucher-divider"></div>
+
+        <p class="voucher-main">
+          Für ein Urlaubswochenende 2027<br />
+          inkl. Hund
+        </p>
+
+        <div class="voucher-details">
+          <div><span>Agentin:</span> <strong>Jenny (#24)</strong></div>
+          <div><span>Begleitung:</span> <strong>Micha / „M“ (#13)</strong></div>
+          <div><span>Spezialagent:</span> <strong>Aramis (00-Pfote)</strong></div>
+          <div><span>Zielgebiet:</span> <strong>Noch geheim (heißer Kandidat: Rhön)</strong></div>
+          <div><span>Unterkunft:</span> <strong>Hundehotel – wählen wir gemeinsam</strong></div>
+          <div><span>Vermerk:</span> <strong>Kater Henry hat sturmfrei</strong></div>
+        </div>
+
+        <p class="voucher-dedication">
+          „Liebe Jenny, die Welt ist nicht genug – aber ein gemeinsames Wochenende mit dir und 00-Pfote kommt verdammt nah dran. Geschüttelt, nicht gerührt – und diesmal ganz ohne Weltrettung.<br />
+          <strong>Dein Micha (M)</strong>“
+        </p>
+      </div>
+
+      <div class="voucher-actions no-print">
+        <button class="btn primary" onclick="window.print()">Gutschein drucken / als PDF speichern</button>
+        <button class="btn secondary" id="btnReplay">Mission noch einmal spielen</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
